@@ -18,6 +18,8 @@ In Clash Meta, choose **配置 → 新建 → 从 URL 导入**, paste the raw UR
 
 This profile makes `PikPak-Auto` and `ChatGPT-NonHK` manually selectable and retains an automatic option inside each. No additional per-node exclusions are enabled; ChatGPT retains its Hong Kong filter. Its static nodes come from the saved November 15 profile; the original node subscription has not been refreshed. Rule providers continue to update independently.
 
+PikPak traffic is matched by its Android package, confirmed service domains, and the known STUN endpoint before direct-routing rules. Each proxy rule has an adjacent reject guard to prevent unsupported UDP from falling through to DIRECT; direct/pass outbound types are excluded and service DNS uses DoH through `PikPak-Auto`. Keep the VPN running in rule mode and include PikPak in its app access control. See the [routing evidence and device verification limits](https://github.com/DanknesSIK/shadowrocket-adblock-auto/blob/main/clash-meta/find-n2/PIKPAK-ROUTING.md).
+
 ### Shared rules for Find N2 and FlClash
 
 - [Find N2 configuration and checked rule mirror](https://github.com/DanknesSIK/shadowrocket-adblock-auto/tree/main/clash-meta/find-n2)

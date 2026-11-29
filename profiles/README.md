@@ -24,8 +24,12 @@ https://raw.githubusercontent.com/DanknesSIK/ClashMetaForAndroid/main/profiles/f
 - `PikPak-Auto` 和 `ChatGPT-NonHK` 均为手动选择组；选择具体节点可固定出口，选择组内「自动测速」可恢复自动模式。
 - 已撤销 `中转线路2-新加坡OVH01`、`中转线路2-日本01`、`中转线路2-香港自有机房01` 的专项排除，三项均恢复到 PikPak 的手动和自动候选中；ChatGPT 保留原有的香港节点过滤。
 - ChatGPT 继续按节点名称排除香港；PikPak 可选择其余香港节点。
+- PikPak Android 包名、官方根域／备用域名及已确认的 STUN IP 优先走 `PikPak-Auto`。每条代理规则后紧接同条件 `REJECT`，防止 UDP 不受节点支持时回落到直连；PikPak 组按类型排除 Direct/Pass 等出口，空组拒绝连接。
+- PikPak DNS 通过显式绑定 `PikPak-Auto` 的 DoH 解析，节点引导解析和其他服务 DNS 保留。配置以规则模式运行。VPN 必须接管 PikPak，不能在应用访问控制中绕过它；配置不能控制 VPN 关闭时的连接。
 - 节点与基础设置来自 2026-11-15 保存的完整配置。没有重新请求原节点订阅，之后在手机本地新增的定制配置不包含在这份快照中。节点可用性需在设备上验证。
 - 原 `#!MANAGED-CONFIG` 注释已移除，远程更新源为本页给出的仓库 Raw 地址。
+
+更新后重连 VPN 并重新打开 PikPak，检查其连接命中代理节点或被拒绝。已完成生成与防直连回退检查，尚未完成手机抓包验证。完整依据与限制见 [PikPak 代理出口说明](https://github.com/DanknesSIK/shadowrocket-adblock-auto/blob/main/clash-meta/find-n2/PIKPAK-ROUTING.md)。
 
 ## 维护同一地址
 
