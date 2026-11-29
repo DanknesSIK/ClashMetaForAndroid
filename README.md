@@ -16,7 +16,7 @@ Feature of [Clash.Meta](https://github.com/MetaCubeX/Clash.Meta)
 
 In Clash Meta, choose **配置 → 新建 → 从 URL 导入**, paste the raw URL, enter the separately supplied **Age 私钥**, and set **自动更新** to **360** minutes. The same URL is used for future profile updates. See [profile details and maintenance](profiles/README.md). The public file is age ASCII-armored ciphertext; the decryption key and plaintext profile are kept outside the repository.
 
-This profile makes `PikPak-Auto` and `ChatGPT-NonHK` manually selectable, retains an automatic option inside each, and excludes the three requested nodes by exact name. Its static nodes come from the saved November 15 profile; the original node subscription has not been refreshed. Rule providers continue to update independently.
+This profile makes `PikPak-Auto` and `ChatGPT-NonHK` manually selectable and retains an automatic option inside each. No additional per-node exclusions are enabled; ChatGPT retains its Hong Kong filter. Its static nodes come from the saved November 15 profile; the original node subscription has not been refreshed. Rule providers continue to update independently.
 
 ### Shared rules for Find N2 and FlClash
 
