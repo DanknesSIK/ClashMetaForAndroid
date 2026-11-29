@@ -10,6 +10,14 @@ Feature of [Clash.Meta](https://github.com/MetaCubeX/Clash.Meta)
      alt="Get it on F-Droid"
      height="80">](https://f-droid.org/packages/com.github.metacubex.clash.meta/)
 
+### Remote Find N2 profile
+
+[Import URL: encrypted complete profile](https://raw.githubusercontent.com/DanknesSIK/ClashMetaForAndroid/main/profiles/find-n2.yaml)
+
+In Clash Meta, choose **配置 → 新建 → 从 URL 导入**, paste the raw URL, enter the separately supplied **Age 私钥**, and set **自动更新** to **360** minutes. The same URL is used for future profile updates. See [profile details and maintenance](profiles/README.md). The public file is age ASCII-armored ciphertext; the decryption key and plaintext profile are kept outside the repository.
+
+This profile makes `PikPak-Auto` and `ChatGPT-NonHK` manually selectable, retains an automatic option inside each, and excludes the three requested nodes by exact name. Its static nodes come from the saved November 15 profile; the original node subscription has not been refreshed. Rule providers continue to update independently.
+
 ### Shared rules for Find N2 and FlClash
 
 - [Find N2 configuration and checked rule mirror](https://github.com/DanknesSIK/shadowrocket-adblock-auto/tree/main/clash-meta/find-n2)
@@ -19,7 +27,7 @@ For Find N2, apply the documented helper to a local copy of the existing profile
 
 The shared helper now upgrades the existing `PikPak-Auto` and `ChatGPT-NonHK` tabs themselves to manual selectors. Choose a real node to fix the exit, or choose `PikPak-自动测速` / `ChatGPT-自动测速` to restore automatic selection. ChatGPT excludes Hong Kong by node name in both modes; automatic helpers use a 30-minute interval and a 150-ms tolerance and are hidden from the top-level group tabs on supported builds. Existing `*-Select` groups are retained only as hidden compatibility aliases.
 
-To apply this structural change, export the current complete YAML, run the shared helper, then reimport and activate the generated profile. Updating this repository or refreshing rule providers does not change the group types in an already imported local profile. The public merge example contains no subscription or nodes and is not a standalone profile.
+For a locally imported profile, export the current complete YAML, run the shared helper, then reimport and activate the generated profile. The encrypted remote profile above already includes the change. Updating this repository or refreshing rule providers does not change the group types in an already imported local profile. The public merge example contains no subscription or nodes and is not a standalone profile.
 
 ### Requirement
 
@@ -96,3 +104,4 @@ APP package name is `com.github.metacubex.clash.meta`
 - Manually triggering `Build Release` actions will compile, tag and publish a `Release` version.
   - You must fill the blank `Release Tag` with the tag you want to release in the format of `v1.2.3`.
   - `versionName` and `versionCode` in `build.gradle.kts` will be automatically bumped to the tag you filled above.
+
