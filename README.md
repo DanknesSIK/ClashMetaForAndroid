@@ -17,6 +17,10 @@ Feature of [Clash.Meta](https://github.com/MetaCubeX/Clash.Meta)
 
 For Find N2, apply the documented helper to a local copy of the existing profile and reimport the output. The profile uses the shared mirror for PikPak and rejects the exact `adx.ads.heytapmobi.com` host. Check that PikPak has real nodes and verify the two PikPak endpoints before making the profile your default. On Windows, use explicit provider names in `use` and retain any existing Windows process routing. Rule updates are published by the mirror and fetched by imported profiles. APK updates follow this fork's build and release process.
 
+The shared helper now upgrades the existing `PikPak-Auto` and `ChatGPT-NonHK` tabs themselves to manual selectors. Choose a real node to fix the exit, or choose `PikPak-自动测速` / `ChatGPT-自动测速` to restore automatic selection. ChatGPT excludes Hong Kong by node name in both modes; automatic helpers use a 30-minute interval and a 150-ms tolerance and are hidden from the top-level group tabs on supported builds. Existing `*-Select` groups are retained only as hidden compatibility aliases.
+
+To apply this structural change, export the current complete YAML, run the shared helper, then reimport and activate the generated profile. Updating this repository or refreshing rule providers does not change the group types in an already imported local profile. The public merge example contains no subscription or nodes and is not a standalone profile.
+
 ### Requirement
 
 - Android 5.0+ (minimum)
