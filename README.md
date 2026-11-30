@@ -16,9 +16,9 @@ Feature of [Clash.Meta](https://github.com/MetaCubeX/Clash.Meta)
 
 In Clash Meta, choose **配置 → 新建 → 从 URL 导入**, paste the raw URL, enter the separately supplied **Age 私钥**, and set **自动更新** to **360** minutes. The same URL is used for future profile updates. See [profile details and maintenance](profiles/README.md). The public file is age ASCII-armored ciphertext; the decryption key and plaintext profile are kept outside the repository.
 
-This profile makes `PikPak-Auto` and `ChatGPT-NonHK` manually selectable and retains an automatic option inside each. No additional per-node exclusions are enabled; ChatGPT retains its Hong Kong filter. Its static nodes come from the saved November 15 profile; the original node subscription has not been refreshed. Rule providers continue to update independently.
+This profile retains manual and automatic non-Hong Kong ChatGPT routing. PikPak uses normal routing and the main proxy group. Nodes come from the existing encrypted profile; rule providers update independently.
 
-PikPak traffic is matched by its Android package, confirmed service domains, and the known STUN endpoint before direct-routing rules. Each proxy rule has an adjacent reject guard to prevent unsupported UDP from falling through to DIRECT; direct/pass outbound types are excluded and service DNS uses DoH through `PikPak-Auto`. Keep the VPN running in rule mode and include PikPak in its app access control. See the [routing evidence and device verification limits](https://github.com/DanknesSIK/shadowrocket-adblock-auto/blob/main/clash-meta/find-n2/PIKPAK-ROUTING.md).
+PikPak now follows the profile's normal routing. Dedicated groups, DNS policies, process/STUN rules and reject guards have been removed. ChatGPT retains selectable non-Hong Kong routing.
 
 ### Shared rules for Find N2 and FlClash
 
