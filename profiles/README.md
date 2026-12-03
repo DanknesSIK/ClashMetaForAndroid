@@ -1,21 +1,23 @@
-# Find N2 远程配置
+# Find N2 完整远程配置
 
-固定导入 URL 保持可用。
+固定订阅 URL 保持不变：
 
 ```text
 https://raw.githubusercontent.com/DanknesSIK/ClashMetaForAndroid/main/profiles/find-n2.yaml
 ```
 
-这是完整 YAML 的 age 密文。使用此前保存的 Age 私钥导入，自动更新可设为 360 分钟。公钥和设备私钥配对继续沿用。
+该文件是包含原有节点的完整 YAML 的 Age 密文，继续使用此前保存的 Age 私钥。Clash Meta 中打开“配置”，对原远程订阅执行“更新”，更新成功后重新连接 VPN；自动更新可设为 360 分钟。已经导入的本地配置不会随仓库改动而自动变更。
 
-## 当前内容
+## 公开分流方案
 
-PikPak 已恢复普通分流，旧的专属分组、域名与进程规则、STUN IP、拒绝回退、专属 DNS 和远程规则提供器已清理。PikPak 实际出口取决于普通规则和 `主代理` 的当前选择，部分国内规则匹配的请求可能直连。
+打开 [routing.example.yaml](routing.example.yaml) 可直接查看完整分组和规则，不必查看密文。示例使用文档地址 192.0.2.1，不含真实节点，不能直接用于联网。
 
-ChatGPT 保留 `ChatGPT-NonHK` 手动选择入口及 `ChatGPT-自动测速`，按节点名称排除香港。节点、ChatGPT 之外的分组和通用规则使用原完整配置。更新后重新连接 VPN 并重启 PikPak，实际登录仍需设备验证。
+当前包含国内直连、同花顺直连、ChatGPT/Gemini 非香港分流、YouTube、Netflix、Telegram、微软、苹果、国外媒体、游戏平台、可关闭的域名广告过滤与漏网兜底。每类海外服务可独立选节点或自动测速；微软和苹果默认直连。Steam 国内下载先直连。新增自动测速间隔 30 分钟、容差 150 毫秒。
 
-## 维护
+ChatGPT-NonHK 沿用原分组名，覆盖 Gemini；按节点名称排除香港。广告过滤选择 REJECT 开启、DIRECT 关闭，包括 adx.ads.heytapmobi.com。PikPak 继续普通分流，部分国内规则可能直连。
 
-[共享生成器](https://github.com/DanknesSIK/shadowrocket-adblock-auto/blob/main/clash-meta/find-n2/apply.mjs) 可将现有完整配置迁移到当前结构。私下使用 `profiles/find-n2.recipient.txt` 公钥重新加密，完整订阅仍发布到同一 URL。
+## 维护与验证
 
-私钥和明文节点凭据只留在私人文件中。仓库保存密文与公钥。
+[完整策略及维护程序](https://github.com/DanknesSIK/shadowrocket-adblock-auto/tree/main/clash-meta/find-n2) 负责迁移与镜像更新。规则提供器每天刷新，新增 GitHub 规则由主代理下载。完整加密配置的更新仍需使用私钥解密当前版本、迁移，再用 profiles/find-n2.recipient.txt 公钥加密后发布到原路径。私钥和明文节点不可提交。
+
+发布前应验证迁移测试、内核配置与规则加载，确认节点保留且无循环引用。设备上的登录、播放与网络连通性还需在手机实际验证。
